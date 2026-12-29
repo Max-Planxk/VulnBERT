@@ -1,0 +1,44 @@
+# Git and VCS
+.git/
+.gitignore
+.gitattributes
+
+# Python Virtual Environments & Caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Datasets (Strictly excluded from production container images)
+data/
+DATASET_PLAN.md
+DATASET_AUDIT.md
+
+# Intermediate Training Artifacts, Reports & Checkpoints
+experiments/phase3/reports/
+experiments/phase3/results/
+experiments/phase3/metadata/
+experiments/phase4/reports/
+experiments/phase4/results/
+experiments/phase4/features/
+experiments/phase5/reports/
+experiments/phase5/results/
+experiments/phase5/predictions/
+experiments/phase5/checkpoints/
+
+# IDE & Editor Settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Documentation and Temporary Files
+docs/
+*.md
+!README.md

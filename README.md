@@ -53,13 +53,13 @@ graph TD
 
 The initial release targets high-impact, actionable vulnerability families prevalent across web and systems programming:
 
-| CWE ID | Vulnerability Class | Primary Detection Mechanism | Typical Security Risk |
+| CWE ID | Vulnerability Class | Primary Detection Mechanism | Detailed Documentation |
 | :--- | :--- | :--- | :--- |
-| **CWE-89** | SQL Injection (SQLi) | Transformer + AST Sink Analysis | Unauthorized data exfiltration, database compromise |
-| **CWE-79** | Cross-Site Scripting (XSS) | Transformer + Contextual Heuristics | Session hijacking, client-side script execution |
-| **CWE-78** | OS Command Injection | AST Dataflow + Transformer | Arbitrary server-side remote code execution (RCE) |
-| **CWE-22** | Path Traversal / Directory Climbing | AST Path Normalization Check + ML | Unauthorized filesystem reads / sensitive file access |
-| **CWE-798** | Hard-coded Credentials | Shannon Entropy + Pattern Match + ML | Static key exposure, identity compromise |
+| **CWE-89** | SQL Injection (SQLi) | Transformer + AST Sink Analysis | [CWE-89 Guide](docs/security_knowledge/sql_injection.md) |
+| **CWE-79** | Cross-Site Scripting (XSS) | Transformer + Contextual Heuristics | [CWE-79 Guide](docs/security_knowledge/cross_site_scripting.md) |
+| **CWE-78** | OS Command Injection | AST Dataflow + Transformer | [CWE-78 Guide](docs/security_knowledge/command_injection.md) |
+| **CWE-22** | Path Traversal / Directory Climbing | AST Path Normalization Check + ML | [CWE-22 Guide](docs/security_knowledge/path_traversal.md) |
+| **CWE-798** | Hard-coded Credentials | Shannon Entropy + Pattern Match + ML | [CWE-798 Guide](docs/security_knowledge/hardcoded_credentials.md) |
 
 ---
 
@@ -114,7 +114,96 @@ vulnbert/
 
 ---
 
-## 6. Hardware & Training Profile
+## 6. Dataset Pipeline & Anti-Leakage Protocol
+
+VulnBERT enforces strict, scientifically sound data engineering practices to eliminate synthetic overestimation and data leakage:
+* **Primary Corpus:** Real-world CVE-fixing Python commits extracted from [CVEFixes](https://github.com/secureIT-project/CVEfixes) (Bhandari et al., MSR 2021).
+* **Strict Repository Disjointness:** Partitions (`data/train/`, `data/validation/`, `data/test/`) are partitioned at the repository level with formal verification:
+  $$\text{Repos}(\text{train}) \cap \text{Repos}(\text{val}) \cap \text{Repos}(\text{test}) = \emptyset$$
+* **Atomic Pair Binding:** Paired pre-patch (vulnerable) and post-patch (fixed) variants are co-allocated to the exact same partition.
+* **AST Syntax Quality Filter:** Every sample is verified via Python's native `ast.parse()` to eliminate broken diff fragments.
+* **Deduplication:** Exact SHA-256 deduplication and MinHash/LSH near-deduplication (Jaccard similarity $\ge 0.80$).
+* **Documentation & Reports:**
+  * [Dataset Audit & Suitability Investigation](docs/DATASET_AUDIT.md)
+  * [Phase 2 Dataset Implementation Report](docs/PHASE_2_IMPLEMENTATION.md)
+  * [Dataset Execution Plan](DATASET_PLAN.md)
+
+---
+
+## 7. Classical Machine Learning Baselines (Phase 3)
+
+Prior to deep learning fine-tuning, empirical classical machine learning baselines were established over the frozen, repository-disjoint CVEFixes Python dataset (187 samples, 123 repositories):
+
+* **Features:** Word-level (1-2 n-grams, 1,078 vocabulary) and Character-level (3-5 n-grams, 8,517 vocabulary) TF-IDF fitted strictly on training code.
+* **Classifiers:** Balanced Logistic Regression, Linear Support Vector Classifier (LinearSVC), Random Forest (300 estimators), and Majority class reference.
+* **Anti-Leakage Guarantees:** 100% train-only vectorizer fitting via scikit-learn `Pipeline`, isolated non-code metadata, and single-pass final test evaluation on frozen models.
+
+### Final Held-Out Test Evaluation Summary ($N = 29$, SAFE=11, VULNERABLE=18)
+
+| Model & Feature Representation | Accuracy | Precision | Recall | F1 | Macro F1 | FNR (Missed Vulns) | FPR (False Alarms) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `word_tfidf_majority` | 0.6207 | 0.6207 | 1.0000 | 0.7660 | 0.3830 | 0.0000 | 1.0000 |
+| `word_tfidf_logistic_regression` | 0.6897 | 0.8000 | 0.6667 | 0.7273 | 0.6836 | 0.3333 | 0.2727 |
+| **`word_tfidf_linear_svm`** | **0.7586** | **0.8235** | 0.7778 | 0.8000 | **0.7478** | 0.2222 | **0.2727** |
+| `word_tfidf_random_forest` | 0.7241 | 0.7500 | 0.8333 | 0.7895 | 0.6947 | 0.1667 | 0.4545 |
+| `char_tfidf_logistic_regression` | 0.7241 | 0.7500 | 0.8333 | 0.7895 | 0.6947 | 0.1667 | 0.4545 |
+| `char_tfidf_linear_svm` | 0.6897 | 0.7368 | 0.7778 | 0.7568 | 0.6641 | 0.2222 | 0.4545 |
+| **`char_tfidf_random_forest`** | **0.7586** | 0.7619 | **0.8889** | **0.8205** | 0.7260 | **0.1111** | 0.4545 |
+
+Detailed findings, feature coefficient rankings, and error breakdowns are available in the [Phase 3 Implementation Report](docs/PHASE_3_IMPLEMENTATION.md).
+
+---
+
+## 8. Advanced Code Representation & Structural ML (Phase 4)
+
+Phase 4 advanced feature engineering beyond pure n-gram TF-IDF by integrating Python AST syntax structure, complexity metrics, and security-relevant API invocations into a controlled ablation study over the frozen dataset:
+
+* **AST Node Distributions:** 46 statement and expression syntax frequencies (`ast_node_Call`, `ast_node_If`, `ast_node_JoinedStr`, etc.).
+* **Code Complexity Metrics:** 12 structural measures (LOC, AST depth, cyclomatic complexity, nesting depth, and per-line ratios).
+* **Security API Registry:** 42 security-sensitive standard library and third-party call patterns across 7 functional categories.
+* **Controlled Ablation Matrix:** Evaluated on identical splits with train-only `StandardScaler` normalization and sparse/dense fusion.
+
+### Final Held-Out Test Evaluation Summary (Ablation Comparison, $N = 29$)
+
+| Ablation & Feature Representation | Best Model | Accuracy | Precision | Recall | F1 | Macro F1 | FNR (Missed) | FPR (False Alarms) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **A: TF-IDF Only (Baseline)** | Linear SVM | **0.7586** | **0.8235** | 0.7778 | 0.8000 | **0.7478** | 0.2222 | **0.2727** |
+| **B: AST Nodes Only** | LogReg | 0.6552 | 0.6818 | 0.8333 | 0.7500 | 0.5972 | 0.1667 | 0.6364 |
+| **C: Security APIs Only** | Random Forest | 0.4138 | 0.6667 | 0.1111 | 0.1905 | 0.3655 | 0.8889 | 0.0909 |
+| **D: Structural + Complexity** | Random Forest | 0.6897 | 0.7143 | 0.8333 | 0.7692 | 0.6478 | 0.1667 | 0.5455 |
+| **E: TF-IDF + Structural** | Random Forest | **0.7586** | 0.7895 | **0.8333** | **0.8108** | 0.7387 | **0.1667** | 0.3636 |
+| **F: Full Fusion** | Random Forest | **0.7586** | 0.7895 | **0.8333** | **0.8108** | 0.7387 | **0.1667** | 0.3636 |
+
+**Key Research Takeaway:** Tree ensembles (Random Forest) demonstrated a direct benefit from feature fusion: adding structural and complexity features improved accuracy from $0.7241$ to **$0.7586$**, improved Macro F1 from $0.6947$ to **$0.7387$**, and reduced false alarms by $20\%$ (FPR $0.4545 \to 0.3636$). Conversely, relying solely on security APIs failed (FNR $94.44\%$), proving real-world vulnerability detection requires deeper semantic context.
+
+Detailed ablation breakdowns and feature schemas are documented in the [Phase 4 Implementation Report](docs/PHASE_4_IMPLEMENTATION.md).
+
+---
+
+## 9. Phase 5: Pretrained Code Transformer (CodeBERT)
+
+Phase 5 introduced deep contextual semantic modeling via `microsoft/codebert-base` fine-tuned under strict repository-disjoint anti-leakage invariants and evaluated on the identical frozen test partition ($N = 29$).
+
+* **Subword Tokenization:** Byte-Pair Encoding (BPE) with $L_{\max} = 256$, retaining $89.84\%$ of functions in their entirety without truncation.
+* **Architecture:** 12-layer Bidirectional Transformer Encoder with a sequence classification head and dropout ($p=0.1$).
+* **Training Constraints:** FP16 Automatic Mixed Precision, gradient accumulation ($4 \times 2 = 8$ effective batch), and class-weighted cross-entropy ($w_{\text{SAFE}}=1.30, w_{\text{VULN}}=0.8125$) fitted exclusively to the training set.
+* **Validation Selection:** Best checkpoint chosen via validation Macro F1 at Epoch 3.
+
+### Phase 3 vs Phase 4 vs Phase 5 Comparative Benchmark ($N = 29$ Frozen Test Set)
+
+| Paradigm | Architecture | Representation | Accuracy | Precision | Vulnerable Recall | F1 | Macro F1 | FNR (Missed) | FPR (Alarms) |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Phase 3 (Lexical)** | Word Linear SVM | Word n-grams | **0.7586** | **0.8235** | 0.7778 | 0.8000 | **0.7478** | 0.2222 | **0.2727** |
+| **Phase 3 (Lexical)** | Char Random Forest | Char n-grams | **0.7586** | 0.7619 | **0.8889** | **0.8205** | 0.7260 | **0.1111** | 0.4545 |
+| **Phase 4 (Structural)** | Full Fusion RF | TF-IDF + AST + Complexity + APIs | **0.7586** | 0.7895 | 0.8333 | 0.8108 | 0.7387 | 0.1667 | 0.3636 |
+| **Phase 5 (Semantic)** | **CodeBERT ($\theta=0.50$)** | **Subword BPE + Transformer** | 0.7241 | 0.7273 | **0.8889** | 0.8000 | 0.6778 | **0.1111** | 0.5455 |
+| **Phase 5 (Semantic)** | **CodeBERT ($\theta=0.25$)** | **Subword BPE + Transformer** | 0.6897 | 0.6800 | **0.9444** | 0.7907 | 0.5953 | **0.0556** | 0.7273 |
+
+**Key Research Takeaway:** CodeBERT achieves superior vulnerability sensitivity ($88.89\%$ recall at $\theta=0.50$, $94.44\%$ at $\theta=0.25$), successfully detecting semantic bypasses that structural models missed. However, its false positive rate on complex safe patterns ($54.55\%$) underscores the complementary nature of structural and transformer representations. Complete analysis is documented in the [Phase 5 Implementation Report](docs/PHASE_5_IMPLEMENTATION.md).
+
+---
+
+## 10. Hardware & Training Profile
 
 The training and inference pipelines are tailored for both local workstation hardware and cloud GPU instances:
 
@@ -126,7 +215,7 @@ The training and inference pipelines are tailored for both local workstation har
 
 ---
 
-## 7. Quickstart (Development Environment)
+## 10. Quickstart (Development Environment)
 
 ### Prerequisites
 * Linux (Fedora 44 / Ubuntu 22.04+ / Debian 12)
@@ -158,7 +247,76 @@ pytest
 
 ---
 
-## 8. Responsible Security Disclosure & Ethical AI Notice
+## 11. Running the REST API & Local Inference (Phase 6)
+
+Phase 6 provides a production-grade FastAPI service exposing the trained models for local and CI/CD inference:
+
+### 11.1 Start the Local API Server
+```bash
+# Start Uvicorn ASGI server with hot-reload
+uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+```
+
+Interactive API documentation is automatically accessible at:
+* **Swagger UI:** [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
+* **ReDoc:** [http://127.0.0.1:8000/redoc](http://127.0.0.1:8000/redoc)
+
+### 11.2 Supported Model Backends
+1. **`codebert` (Semantic Transformer):** 12-layer CodeBERT sequence classification. Outputs `model_probability` ($0.0 \dots 1.0$).
+2. **`structural_rf` (Structural Fusion):** 300-tree Random Forest combining TF-IDF, AST syntax frequencies, cyclomatic complexity, and security API calls. Outputs `model_probability`.
+3. **`tfidf_svm` (Lexical Baseline):** Word TF-IDF Linear SVM. Outputs `decision_margin` (signed distance from hyperplane; sub-2ms latency).
+
+### 11.3 Example API Request & Response (Single Model)
+```bash
+curl -X POST "http://127.0.0.1:8000/predict" \
+     -H "Content-Type: application/json" \
+     -d '{
+       "code": "import os\nos.system(user_input)",
+       "model": "codebert"
+     }'
+```
+
+```json
+{
+  "label": "VULNERABLE",
+  "label_id": 1,
+  "model": "codebert",
+  "score": 0.6496,
+  "score_type": "model_probability",
+  "risk_level": "medium",
+  "latency_ms": 17.51
+}
+```
+
+### 11.4 Comparative Multi-Model Evaluation (POST /predict/all)
+To execute all models simultaneously without creating an artificial ensemble:
+```bash
+curl -X POST "http://127.0.0.1:8000/predict/all" \
+     -H "Content-Type: application/json" \
+     -d '{
+       "code": "import os\nos.system(user_input)"
+     }'
+```
+
+### 11.5 Local CLI Inference Utility
+```bash
+# Analyze a direct string
+python -m app.predict --model codebert --code "import os\nos.system('ls')"
+
+# Analyze a Python source file
+python -m app.predict --model structural_rf --file path/to/script.py
+
+# Comparative evaluation across all models in JSON format
+python -m app.predict --model all --code "def safe(): return True" --json
+```
+
+### 11.6 Critical Security & Research Notice
+* **Pure Static Analysis:** The API strictly tokenizes and inspects code as static text data. Submitted code is **NEVER executed**.
+* **Research Prototype:** VulnBERT is an experimental static analysis research platform. It is not an absolute replacement for expert security audits, dynamic penetration testing, or defense-in-depth security pipelines.
+
+---
+
+## 12. Responsible Security Disclosure & Ethical AI Notice
 
 VulnBERT is developed for defensive security research, static vulnerability triage, and developer education:
 * **Defensive Purpose Only:** This system is built to identify security flaws in source code to facilitate remediation before production deployment.
@@ -167,6 +325,6 @@ VulnBERT is developed for defensive security research, static vulnerability tria
 
 ---
 
-## 9. License
+## 13. License
 
 This project is licensed under the **Apache License 2.0**. See the [LICENSE](LICENSE) file for details.

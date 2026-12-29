@@ -1,0 +1,10 @@
+phase,model,representation,accuracy,precision,vulnerable_recall,f1,macro_f1,fnr,fpr
+Phase 3 (Lexical),TF-IDF (word) + linear_svm,TF-IDF (word),0.7586,0.8235,0.7778,0.8,0.7478,0.2222,0.2727
+Phase 3 (Lexical),TF-IDF (word) + random_forest,TF-IDF (word),0.7241,0.75,0.8333,0.7895,0.6947,0.1667,0.4545
+Phase 3 (Lexical),TF-IDF (char) + linear_svm,TF-IDF (char),0.6897,0.7368,0.7778,0.7568,0.6641,0.2222,0.4545
+Phase 3 (Lexical),TF-IDF (char) + random_forest,TF-IDF (char),0.7586,0.7619,0.8889,0.8205,0.726,0.1111,0.4545
+Phase 4 (Structural Fusion),exp_a_tfidf_word_baseline + linear_svm,tfidf_only,0.7586,0.8235,0.7778,0.8,0.7478,0.2222,0.2727
+Phase 4 (Structural Fusion),exp_f_full_fusion_word + linear_svm,full_fusion,0.6207,0.7059,0.6667,0.6857,0.6037,0.3333,0.4545
+Phase 4 (Structural Fusion),exp_f_full_fusion_word + random_forest,full_fusion,0.7586,0.7895,0.8333,0.8108,0.7387,0.1667,0.3636
+Phase 5 (Pretrained Transformer),"CodeBERT-base (Sequence Classifier, t=0.50)",Subword BPE + Bidirectional Transformer,0.7241,0.7273,0.8889,0.8,0.6778,0.1111,0.5455
+Phase 5 (Pretrained Transformer),"CodeBERT-base (Sequence Classifier, tuned t=0.25)",Subword BPE + Bidirectional Transformer,0.6897,0.68,0.9444,0.7907,0.5953,0.0556,0.7273

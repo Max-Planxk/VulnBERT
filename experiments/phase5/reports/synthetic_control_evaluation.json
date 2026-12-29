@@ -1,0 +1,71 @@
+{
+  "split_name": "synthetic_control",
+  "loss": 0.6917,
+  "metrics": {
+    "accuracy": 0.5,
+    "precision": 0.5,
+    "recall": 0.6,
+    "f1": 0.5455,
+    "macro_f1": 0.4949,
+    "weighted_f1": 0.4949,
+    "vulnerability_precision": 0.5,
+    "vulnerability_recall": 0.6,
+    "vulnerability_f1": 0.5455,
+    "false_positive_rate": 0.6,
+    "false_negative_rate": 0.4,
+    "true_negatives": 2,
+    "false_positives": 3,
+    "false_negatives": 2,
+    "true_positives": 3,
+    "total_samples": 10
+  },
+  "threshold": 0.5,
+  "sample_ids": [
+    "176b8700-b1eb-46f8-af24-0dfc18115e6d",
+    "da2dfc3e-c965-482a-af30-c5c6b2878000",
+    "ae174e5d-0960-4662-9a22-ad7b140cdb52",
+    "b1f5b9a6-e948-4631-b331-bd43274ff221",
+    "190ba783-a7e2-4e43-8d29-4b36b57a111a",
+    "c4005206-e3ce-4040-8d78-5cfaae80302b",
+    "e6fd70cf-0a2e-4850-b104-077d4d481ef4",
+    "514e760b-3c5f-4e97-a89a-1253308f9383",
+    "fb746bf1-6e4f-4ada-8c91-847859641d96",
+    "cc352e7f-af49-465c-8b08-efbdb606dd64"
+  ],
+  "y_true": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0
+  ],
+  "y_pred": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1
+  ],
+  "probabilities": [
+    0.4671,
+    0.4751,
+    0.5835,
+    0.5784,
+    0.6011,
+    0.5243,
+    0.4254,
+    0.3161,
+    0.553,
+    0.5744
+  ]
+}

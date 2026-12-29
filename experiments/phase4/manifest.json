@@ -1,0 +1,45 @@
+{
+  "phase": "Phase 4: Advanced Code Representation & Structural ML",
+  "generated_at": "2026-09-26T23:08:14.812271+00:00",
+  "total_runtime_seconds": 6.14,
+  "random_seed": 42,
+  "software_versions": {
+    "python": "3.11.16",
+    "platform": "Linux-7.2.7-200.fc44.x86_64-x86_64-with-glibc2.43",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "joblib": "1.6.0"
+  },
+  "dataset_integrity": {
+    "train_samples": 130,
+    "val_samples": 28,
+    "test_samples": 29,
+    "train_repos": 82,
+    "val_repos": 19,
+    "test_repos": 22,
+    "zero_repo_leakage": true,
+    "zero_hash_overlap": true,
+    "atomic_pair_binding": true
+  },
+  "dataset_hashes": {
+    "manifest_json": "85f122a77a44a1fd81b38e592edf3ae7f72150eb79c3de9cfa74f8383107c755",
+    "train_parquet": "1ac9127717254af5d250152a64a1fc25be09082882270f750429cfdbf243ecf2",
+    "val_parquet": "a635c04ec3366041fa79097c9d931c1d880cfcfe36f97a5da3728330318413ad",
+    "test_parquet": "da41ede850c0b4522ff39a6985599d509d348301ea9b51198d9ee3d9b9fad1fa",
+    "synthetic_control_parquet": "59591dc4032ff90e4f7919e4b3e2665b63d74ade28823ac97be04af15924aaa3"
+  },
+  "ablations_executed": 6,
+  "total_models_evaluated": 18,
+  "artifacts": {
+    "results_json": "experiments/phase4/results/results.json",
+    "results_csv": "experiments/phase4/results/results.csv",
+    "feature_schema": "experiments/phase4/features/feature_schema.json",
+    "ablation_summary": "experiments/phase4/reports/ablation_summary.json",
+    "feature_importance": "experiments/phase4/reports/feature_importance.json",
+    "error_analysis": "experiments/phase4/reports/error_analysis.json",
+    "control_sanity_check": "experiments/phase4/reports/control_sanity_check.json",
+    "confusion_matrices_dir": "experiments/phase4/reports/confusion_matrices",
+    "models_dir": "experiments/phase4/models"
+  }
+}

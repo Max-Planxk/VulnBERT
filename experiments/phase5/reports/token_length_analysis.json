@@ -1,0 +1,93 @@
+{
+  "tokenizer": "microsoft/codebert-base",
+  "selected_max_length": 256,
+  "truncation_summary": {
+    "total_primary_samples": 187,
+    "truncated_samples_count": 19,
+    "truncated_samples_pct": 10.16,
+    "retained_complete_samples_pct": 89.84,
+    "rationale": "Selected max_length=256 preserves full code for the vast majority of functions while guaranteeing safe memory limits on the 6 GB RTX 3050 Laptop GPU."
+  },
+  "splits": {
+    "train": {
+      "sample_count": 130,
+      "min_length": 6,
+      "max_length": 2136,
+      "mean_length": 101.35,
+      "median_length": 27.0,
+      "p90_length": 241.3,
+      "p95_length": 445.15,
+      "p99_length": 850.98,
+      "exceeding_128_count": 23,
+      "exceeding_128_pct": 17.69,
+      "exceeding_256_count": 11,
+      "exceeding_256_pct": 8.46,
+      "exceeding_512_count": 4,
+      "exceeding_512_pct": 3.08
+    },
+    "validation": {
+      "sample_count": 28,
+      "min_length": 6,
+      "max_length": 1449,
+      "mean_length": 191.79,
+      "median_length": 33.5,
+      "p90_length": 669.2,
+      "p95_length": 995.85,
+      "p99_length": 1361.52,
+      "exceeding_128_count": 6,
+      "exceeding_128_pct": 21.43,
+      "exceeding_256_count": 5,
+      "exceeding_256_pct": 17.86,
+      "exceeding_512_count": 5,
+      "exceeding_512_pct": 17.86
+    },
+    "test": {
+      "sample_count": 29,
+      "min_length": 6,
+      "max_length": 935,
+      "mean_length": 92.66,
+      "median_length": 28.0,
+      "p90_length": 218.8,
+      "p95_length": 349.6,
+      "p99_length": 780.72,
+      "exceeding_128_count": 4,
+      "exceeding_128_pct": 13.79,
+      "exceeding_256_count": 3,
+      "exceeding_256_pct": 10.34,
+      "exceeding_512_count": 1,
+      "exceeding_512_pct": 3.45
+    },
+    "overall_primary": {
+      "sample_count": 187,
+      "min_length": 6,
+      "max_length": 2136,
+      "mean_length": 113.55,
+      "median_length": 28.0,
+      "p90_length": 271.6,
+      "p95_length": 540.1,
+      "p99_length": 1170.36,
+      "exceeding_128_count": 33,
+      "exceeding_128_pct": 17.65,
+      "exceeding_256_count": 19,
+      "exceeding_256_pct": 10.16,
+      "exceeding_512_count": 10,
+      "exceeding_512_pct": 5.35
+    },
+    "synthetic_control": {
+      "sample_count": 10,
+      "min_length": 33,
+      "max_length": 80,
+      "mean_length": 55.9,
+      "median_length": 55.5,
+      "p90_length": 71.9,
+      "p95_length": 75.95,
+      "p99_length": 79.19,
+      "exceeding_128_count": 0,
+      "exceeding_128_pct": 0.0,
+      "exceeding_256_count": 0,
+      "exceeding_256_pct": 0.0,
+      "exceeding_512_count": 0,
+      "exceeding_512_pct": 0.0
+    }
+  }
+}

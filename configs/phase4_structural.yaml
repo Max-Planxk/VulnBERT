@@ -1,0 +1,80 @@
+# ==============================================================================
+# VulnBERT: Phase 4 Advanced Code Representation & Structural ML Configuration
+# ==============================================================================
+
+phase: "phase_4_structural_ml"
+random_seed: 42
+
+data_paths:
+  train: "data/train/dataset.parquet"
+  validation: "data/validation/dataset.parquet"
+  test: "data/test/dataset.parquet"
+  synthetic_control: "data/test/synthetic_control/control_dataset.parquet"
+
+output_dir: "experiments/phase4"
+
+# TF-IDF Feature Extraction Parameters (Matching Phase 3 for controlled ablation)
+tfidf:
+  word:
+    analyzer: "word"
+    ngram_range: [1, 2]
+    min_df: 2
+    sublinear_tf: true
+    max_features: 5000
+    token_pattern: '(?u)\b\w+\b|[^\w\s]'
+  char:
+    analyzer: "char"
+    ngram_range: [3, 5]
+    min_df: 2
+    sublinear_tf: true
+    max_features: 10000
+
+# Classical Classifiers (Identical hyperparameters to Phase 3)
+models:
+  linear_svm:
+    C: 1.0
+    max_iter: 2000
+    class_weight: "balanced"
+  logistic_regression:
+    C: 1.0
+    max_iter: 2000
+    class_weight: "balanced"
+    solver: "lbfgs"
+  random_forest:
+    n_estimators: 300
+    class_weight: "balanced"
+    max_depth: null
+    n_jobs: -1
+
+# Controlled Ablation Experiment Matrix
+ablation_experiments:
+  - id: "exp_a_tfidf_word_baseline"
+    mode: "tfidf_only"
+    tfidf_type: "word"
+    primary_model: "linear_svm"
+    description: "Ablation A: Pure Word TF-IDF (Phase 3 Baseline Reproduction)"
+  - id: "exp_b_ast_nodes_only"
+    mode: "ast_only"
+    tfidf_type: "none"
+    primary_model: "linear_svm"
+    description: "Ablation B: AST Node Distribution Counts Only (46 features)"
+  - id: "exp_c_security_apis_only"
+    mode: "security_only"
+    tfidf_type: "none"
+    primary_model: "linear_svm"
+    description: "Ablation C: Security-Relevant API Invocations Only (42 features)"
+  - id: "exp_d_structural_complexity_only"
+    mode: "structural_only"
+    tfidf_type: "none"
+    primary_model: "linear_svm"
+    description: "Ablation D: AST Nodes + Code Complexity Metrics (58 features)"
+  - id: "exp_e_tfidf_word_plus_structural"
+    mode: "tfidf_structural"
+    tfidf_type: "word"
+    primary_model: "linear_svm"
+    description: "Ablation E: Word TF-IDF + AST Nodes + Code Complexity"
+  - id: "exp_f_full_fusion_word"
+    mode: "full_fusion"
+    tfidf_type: "word"
+    primary_model: "linear_svm"
+    description: "Ablation F: Full Fusion (Word TF-IDF + AST + Complexity + Security APIs)"

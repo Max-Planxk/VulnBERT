@@ -1,0 +1,8 @@
+experiment_id,feature_type,model,split,train_samples,eval_samples,feature_count,train_runtime_seconds,random_seed,accuracy,precision,recall,f1,macro_f1,weighted_f1,vulnerability_precision,vulnerability_recall,vulnerability_f1,false_positive_rate,false_negative_rate,true_negatives,false_positives,false_negatives,true_positives,total_samples
+word_tfidf_majority,word,majority,test,130,29,1078,0.0138,42,0.6207,0.6207,1.0,0.766,0.383,0.4754,0.6207,1.0,0.766,1.0,0.0,0,11,0,18,29
+word_tfidf_logistic_regression,word,logistic_regression,test,130,29,1078,0.0119,42,0.6897,0.8,0.6667,0.7273,0.6836,0.6942,0.8,0.6667,0.7273,0.2727,0.3333,8,3,6,12,29
+word_tfidf_linear_svm,word,linear_svm,test,130,29,1078,0.0103,42,0.7586,0.8235,0.7778,0.8,0.7478,0.7604,0.8235,0.7778,0.8,0.2727,0.2222,8,3,4,14,29
+word_tfidf_random_forest,word,random_forest,test,130,29,1078,0.3294,42,0.7241,0.75,0.8333,0.7895,0.6947,0.7176,0.75,0.8333,0.7895,0.4545,0.1667,6,5,3,15,29
+char_tfidf_logistic_regression,char,logistic_regression,test,130,29,8517,0.0494,42,0.7241,0.75,0.8333,0.7895,0.6947,0.7176,0.75,0.8333,0.7895,0.4545,0.1667,6,5,3,15,29
+char_tfidf_linear_svm,char,linear_svm,test,130,29,8517,0.0576,42,0.6897,0.7368,0.7778,0.7568,0.6641,0.6865,0.7368,0.7778,0.7568,0.4545,0.2222,6,5,4,14,29
+char_tfidf_random_forest,char,random_forest,test,130,29,8517,0.3644,42,0.7586,0.7619,0.8889,0.8205,0.726,0.7488,0.7619,0.8889,0.8205,0.4545,0.1111,6,5,2,16,29

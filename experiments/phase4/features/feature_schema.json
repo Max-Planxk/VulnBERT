@@ -1,0 +1,638 @@
+[
+  {
+    "name": "ast_node_FunctionDef",
+    "type": "integer",
+    "description": "Occurrences of FunctionDef nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_AsyncFunctionDef",
+    "type": "integer",
+    "description": "Occurrences of AsyncFunctionDef nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_ClassDef",
+    "type": "integer",
+    "description": "Occurrences of ClassDef nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_Return",
+    "type": "integer",
+    "description": "Occurrences of Return nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_Assign",
+    "type": "integer",
+    "description": "Occurrences of Assign nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_AugAssign",
+    "type": "integer",
+    "description": "Occurrences of AugAssign nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_AnnAssign",
+    "type": "integer",
+    "description": "Occurrences of AnnAssign nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_If",
+    "type": "integer",
+    "description": "Occurrences of If nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_For",
+    "type": "integer",
+    "description": "Occurrences of For nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_AsyncFor",
+    "type": "integer",
+    "description": "Occurrences of AsyncFor nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_While",
+    "type": "integer",
+    "description": "Occurrences of While nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_Try",
+    "type": "integer",
+    "description": "Occurrences of Try nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_ExceptHandler",
+    "type": "integer",
+    "description": "Occurrences of ExceptHandler nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_With",
+    "type": "integer",
+    "description": "Occurrences of With nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_AsyncWith",
+    "type": "integer",
+    "description": "Occurrences of AsyncWith nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_Raise",
+    "type": "integer",
+    "description": "Occurrences of Raise nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_Assert",
+    "type": "integer",
+    "description": "Occurrences of Assert nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_Import",
+    "type": "integer",
+    "description": "Occurrences of Import nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_ImportFrom",
+    "type": "integer",
+    "description": "Occurrences of ImportFrom nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_Pass",
+    "type": "integer",
+    "description": "Occurrences of Pass nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_Break",
+    "type": "integer",
+    "description": "Occurrences of Break nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_Continue",
+    "type": "integer",
+    "description": "Occurrences of Continue nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_Delete",
+    "type": "integer",
+    "description": "Occurrences of Delete nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_Global",
+    "type": "integer",
+    "description": "Occurrences of Global nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_Nonlocal",
+    "type": "integer",
+    "description": "Occurrences of Nonlocal nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_Expr",
+    "type": "integer",
+    "description": "Occurrences of Expr nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_Call",
+    "type": "integer",
+    "description": "Occurrences of Call nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_Attribute",
+    "type": "integer",
+    "description": "Occurrences of Attribute nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_Subscript",
+    "type": "integer",
+    "description": "Occurrences of Subscript nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_BinOp",
+    "type": "integer",
+    "description": "Occurrences of BinOp nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_UnaryOp",
+    "type": "integer",
+    "description": "Occurrences of UnaryOp nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_BoolOp",
+    "type": "integer",
+    "description": "Occurrences of BoolOp nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_Compare",
+    "type": "integer",
+    "description": "Occurrences of Compare nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_Lambda",
+    "type": "integer",
+    "description": "Occurrences of Lambda nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_ListComp",
+    "type": "integer",
+    "description": "Occurrences of ListComp nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_SetComp",
+    "type": "integer",
+    "description": "Occurrences of SetComp nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_DictComp",
+    "type": "integer",
+    "description": "Occurrences of DictComp nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_GeneratorExp",
+    "type": "integer",
+    "description": "Occurrences of GeneratorExp nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_Yield",
+    "type": "integer",
+    "description": "Occurrences of Yield nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_YieldFrom",
+    "type": "integer",
+    "description": "Occurrences of YieldFrom nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_Await",
+    "type": "integer",
+    "description": "Occurrences of Await nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_FormattedValue",
+    "type": "integer",
+    "description": "Occurrences of FormattedValue nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_JoinedStr",
+    "type": "integer",
+    "description": "Occurrences of JoinedStr nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_Constant",
+    "type": "integer",
+    "description": "Occurrences of Constant nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_Name",
+    "type": "integer",
+    "description": "Occurrences of Name nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_List",
+    "type": "integer",
+    "description": "Occurrences of List nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_Tuple",
+    "type": "integer",
+    "description": "Occurrences of Tuple nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_Set",
+    "type": "integer",
+    "description": "Occurrences of Set nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "ast_node_Dict",
+    "type": "integer",
+    "description": "Occurrences of Dict nodes in Python AST",
+    "source": "python_ast_node"
+  },
+  {
+    "name": "lines_of_code",
+    "type": "integer",
+    "description": "Code complexity metric: lines of code",
+    "source": "code_complexity"
+  },
+  {
+    "name": "total_ast_nodes",
+    "type": "integer",
+    "description": "Code complexity metric: total ast nodes",
+    "source": "code_complexity"
+  },
+  {
+    "name": "max_ast_depth",
+    "type": "integer",
+    "description": "Code complexity metric: max ast depth",
+    "source": "code_complexity"
+  },
+  {
+    "name": "branch_count",
+    "type": "integer",
+    "description": "Code complexity metric: branch count",
+    "source": "code_complexity"
+  },
+  {
+    "name": "cyclomatic_complexity",
+    "type": "integer",
+    "description": "Code complexity metric: cyclomatic complexity",
+    "source": "code_complexity"
+  },
+  {
+    "name": "total_calls",
+    "type": "integer",
+    "description": "Code complexity metric: total calls",
+    "source": "code_complexity"
+  },
+  {
+    "name": "total_exceptions",
+    "type": "integer",
+    "description": "Code complexity metric: total exceptions",
+    "source": "code_complexity"
+  },
+  {
+    "name": "max_nesting_depth",
+    "type": "integer",
+    "description": "Code complexity metric: max nesting depth",
+    "source": "code_complexity"
+  },
+  {
+    "name": "calls_per_line",
+    "type": "float",
+    "description": "Code complexity metric: calls per line",
+    "source": "code_complexity"
+  },
+  {
+    "name": "branches_per_line",
+    "type": "float",
+    "description": "Code complexity metric: branches per line",
+    "source": "code_complexity"
+  },
+  {
+    "name": "ast_nodes_per_line",
+    "type": "float",
+    "description": "Code complexity metric: ast nodes per line",
+    "source": "code_complexity"
+  },
+  {
+    "name": "exceptions_per_line",
+    "type": "float",
+    "description": "Code complexity metric: exceptions per line",
+    "source": "code_complexity"
+  },
+  {
+    "name": "security_api_os_system",
+    "type": "integer",
+    "description": "Execute the command (a string) in a subshell.",
+    "source": "security_api_registry"
+  },
+  {
+    "name": "security_api_os_popen",
+    "type": "integer",
+    "description": "Open a pipe to or from command.",
+    "source": "security_api_registry"
+  },
+  {
+    "name": "security_api_subprocess_run",
+    "type": "integer",
+    "description": "Run command with arguments and wait for completion.",
+    "source": "security_api_registry"
+  },
+  {
+    "name": "security_api_subprocess_popen",
+    "type": "integer",
+    "description": "Execute a child program in a new process.",
+    "source": "security_api_registry"
+  },
+  {
+    "name": "security_api_subprocess_call",
+    "type": "integer",
+    "description": "Run command with arguments, return exit code.",
+    "source": "security_api_registry"
+  },
+  {
+    "name": "security_api_subprocess_check_output",
+    "type": "integer",
+    "description": "Run command with arguments and return its output.",
+    "source": "security_api_registry"
+  },
+  {
+    "name": "security_api_subprocess_check_call",
+    "type": "integer",
+    "description": "Run command with arguments, raise on non-zero exit.",
+    "source": "security_api_registry"
+  },
+  {
+    "name": "security_api_pty_spawn",
+    "type": "integer",
+    "description": "Spawn a process and connect its controlling terminal.",
+    "source": "security_api_registry"
+  },
+  {
+    "name": "security_api_eval",
+    "type": "integer",
+    "description": "Evaluate the given Python expression string dynamically.",
+    "source": "security_api_registry"
+  },
+  {
+    "name": "security_api_exec",
+    "type": "integer",
+    "description": "Execute dynamically constructed Python code.",
+    "source": "security_api_registry"
+  },
+  {
+    "name": "security_api_compile",
+    "type": "integer",
+    "description": "Compile source string into a code or AST object.",
+    "source": "security_api_registry"
+  },
+  {
+    "name": "security_api_dunder_import",
+    "type": "integer",
+    "description": "Invoked by import statement or programmatic module resolution.",
+    "source": "security_api_registry"
+  },
+  {
+    "name": "security_api_pickle_loads",
+    "type": "integer",
+    "description": "Read a pickled object hierarchy from a bytes object.",
+    "source": "security_api_registry"
+  },
+  {
+    "name": "security_api_pickle_load",
+    "type": "integer",
+    "description": "Read a pickled object hierarchy from an open file.",
+    "source": "security_api_registry"
+  },
+  {
+    "name": "security_api_c_pickle_loads",
+    "type": "integer",
+    "description": "C-accelerated pickle deserialization.",
+    "source": "security_api_registry"
+  },
+  {
+    "name": "security_api_yaml_load",
+    "type": "integer",
+    "description": "Parse the first YAML document (unsafe if without Loader=SafeLoader).",
+    "source": "security_api_registry"
+  },
+  {
+    "name": "security_api_yaml_unsafe_load",
+    "type": "integer",
+    "description": "Explicitly unsafe PyYAML loader.",
+    "source": "security_api_registry"
+  },
+  {
+    "name": "security_api_shelve_open",
+    "type": "integer",
+    "description": "Open a persistent dictionary backed by pickle.",
+    "source": "security_api_registry"
+  },
+  {
+    "name": "security_api_cursor_execute",
+    "type": "integer",
+    "description": "Execute a database operation or query.",
+    "source": "security_api_registry"
+  },
+  {
+    "name": "security_api_cursor_executemany",
+    "type": "integer",
+    "description": "Execute a database query against multiple parameter sequences.",
+    "source": "security_api_registry"
+  },
+  {
+    "name": "security_api_session_execute",
+    "type": "integer",
+    "description": "SQLAlchemy session statement execution.",
+    "source": "security_api_registry"
+  },
+  {
+    "name": "security_api_engine_execute",
+    "type": "integer",
+    "description": "SQLAlchemy direct engine execution.",
+    "source": "security_api_registry"
+  },
+  {
+    "name": "security_api_django_raw",
+    "type": "integer",
+    "description": "Django raw SQL query execution.",
+    "source": "security_api_registry"
+  },
+  {
+    "name": "security_api_builtin_open",
+    "type": "integer",
+    "description": "Standard built-in file open.",
+    "source": "security_api_registry"
+  },
+  {
+    "name": "security_api_os_open",
+    "type": "integer",
+    "description": "Low-level OS file descriptor open.",
+    "source": "security_api_registry"
+  },
+  {
+    "name": "security_api_pathlib_path",
+    "type": "integer",
+    "description": "Object-oriented filesystem path constructor.",
+    "source": "security_api_registry"
+  },
+  {
+    "name": "security_api_shutil_rmtree",
+    "type": "integer",
+    "description": "Recursively delete an entire directory tree.",
+    "source": "security_api_registry"
+  },
+  {
+    "name": "security_api_os_remove",
+    "type": "integer",
+    "description": "Remove a file path.",
+    "source": "security_api_registry"
+  },
+  {
+    "name": "security_api_os_chmod",
+    "type": "integer",
+    "description": "Change file permissions mode.",
+    "source": "security_api_registry"
+  },
+  {
+    "name": "security_api_hashlib_md5",
+    "type": "integer",
+    "description": "MD5 message digest constructor (vulnerable to collisions).",
+    "source": "security_api_registry"
+  },
+  {
+    "name": "security_api_hashlib_sha1",
+    "type": "integer",
+    "description": "SHA-1 message digest constructor (vulnerable to collisions).",
+    "source": "security_api_registry"
+  },
+  {
+    "name": "security_api_crypto_des",
+    "type": "integer",
+    "description": "Legacy 56-bit DES symmetric cipher.",
+    "source": "security_api_registry"
+  },
+  {
+    "name": "security_api_arc4_new",
+    "type": "integer",
+    "description": "Legacy RC4 stream cipher constructor.",
+    "source": "security_api_registry"
+  },
+  {
+    "name": "security_api_requests_get",
+    "type": "integer",
+    "description": "HTTP GET request via requests library.",
+    "source": "security_api_registry"
+  },
+  {
+    "name": "security_api_requests_post",
+    "type": "integer",
+    "description": "HTTP POST request via requests library.",
+    "source": "security_api_registry"
+  },
+  {
+    "name": "security_api_urllib_urlopen",
+    "type": "integer",
+    "description": "Open network URL resource via urllib standard library.",
+    "source": "security_api_registry"
+  },
+  {
+    "name": "security_cat_command_execution",
+    "type": "integer",
+    "description": "Total security API calls in category 'command_execution'",
+    "source": "security_api_category"
+  },
+  {
+    "name": "security_cat_dynamic_execution",
+    "type": "integer",
+    "description": "Total security API calls in category 'dynamic_execution'",
+    "source": "security_api_category"
+  },
+  {
+    "name": "security_cat_unsafe_deserialization",
+    "type": "integer",
+    "description": "Total security API calls in category 'unsafe_deserialization'",
+    "source": "security_api_category"
+  },
+  {
+    "name": "security_cat_sql_database",
+    "type": "integer",
+    "description": "Total security API calls in category 'sql_database'",
+    "source": "security_api_category"
+  },
+  {
+    "name": "security_cat_filesystem",
+    "type": "integer",
+    "description": "Total security API calls in category 'filesystem'",
+    "source": "security_api_category"
+  },
+  {
+    "name": "security_cat_weak_cryptography",
+    "type": "integer",
+    "description": "Total security API calls in category 'weak_cryptography'",
+    "source": "security_api_category"
+  },
+  {
+    "name": "security_cat_network_requests",
+    "type": "integer",
+    "description": "Total security API calls in category 'network_requests'",
+    "source": "security_api_category"
+  },
+  {
+    "name": "total_security_api_calls",
+    "type": "integer",
+    "description": "Total security-relevant API invocations detected",
+    "source": "security_api_summary"
+  },
+  {
+    "name": "ast_parse_error",
+    "type": "integer",
+    "description": "Binary flag indicating whether AST parsing failed (1=error, 0=clean)",
+    "source": "ast_parser_health"
+  }
+]

@@ -1,0 +1,76 @@
+{
+  "phase": "Phase 6: System Packaging & REST API Integration",
+  "generated_at": "2026-09-27T09:18:47.394030+00:00",
+  "environment": {
+    "timestamp": "2026-09-27T09:18:42.685648+00:00",
+    "python_version": "3.11.16",
+    "pytorch_version": "2.14.0+cu130",
+    "platform": "Linux-7.2.7-200.fc44.x86_64-x86_64-with-glibc2.43",
+    "cuda_available": true,
+    "device_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "total_vram_gb": 5.72
+  },
+  "api_endpoints": [
+    {
+      "path": "/health",
+      "method": "GET",
+      "description": "Service health and runtime status"
+    },
+    {
+      "path": "/models",
+      "method": "GET",
+      "description": "Supported inference backends catalog"
+    },
+    {
+      "path": "/predict",
+      "method": "POST",
+      "description": "Single-model vulnerability detection"
+    },
+    {
+      "path": "/predict/all",
+      "method": "POST",
+      "description": "Multi-model comparative vulnerability detection"
+    }
+  ],
+  "models_integrated": {
+    "codebert": {
+      "phase": "Phase 5",
+      "paradigm": "Semantic Transformer",
+      "path": "experiments/phase5/models/codebert_seed42_best",
+      "score_type": "model_probability"
+    },
+    "structural_rf": {
+      "phase": "Phase 4",
+      "paradigm": "Structural Fusion",
+      "path": "experiments/phase4/models/exp_f_full_fusion_word_random_forest.joblib",
+      "score_type": "model_probability"
+    },
+    "tfidf_svm": {
+      "phase": "Phase 3",
+      "paradigm": "Lexical Baseline",
+      "path": "experiments/phase3/models/word_tfidf_linear_svm.joblib",
+      "score_type": "decision_margin"
+    }
+  },
+  "artifacts": {
+    "benchmark_json": "experiments/phase6/benchmarks/latency_benchmark.json",
+    "summary_json": "experiments/phase6/reports/phase6_summary.json"
+  },
+  "performance_snapshot": {
+    "codebert": {
+      "short_warm_mean_ms": 17.51,
+      "medium_warm_mean_ms": 17.39,
+      "vram_mb": 484.86
+    },
+    "structural_rf": {
+      "short_warm_mean_ms": 74.45,
+      "medium_warm_mean_ms": 74.4,
+      "vram_mb": 484.86
+    },
+    "tfidf_svm": {
+      "short_warm_mean_ms": 1.71,
+      "medium_warm_mean_ms": 1.41,
+      "vram_mb": 484.86
+    }
+  }
+}

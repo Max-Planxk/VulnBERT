@@ -1,0 +1,103 @@
+{
+  "environment": {
+    "timestamp": "2026-09-27T09:18:42.685648+00:00",
+    "python_version": "3.11.16",
+    "pytorch_version": "2.14.0+cu130",
+    "platform": "Linux-7.2.7-200.fc44.x86_64-x86_64-with-glibc2.43",
+    "cuda_available": true,
+    "device_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "total_vram_gb": 5.72
+  },
+  "load_times": {
+    "total_registry_load_ms": 537.12
+  },
+  "models": {
+    "codebert": {
+      "latencies": {
+        "short_function": {
+          "cold_latency_ms": 249.2,
+          "warm_mean_ms": 17.51,
+          "warm_median_ms": 17.22,
+          "warm_std_ms": 0.75,
+          "warm_min_ms": 16.72,
+          "warm_max_ms": 19.1,
+          "warm_p95_ms": 18.6,
+          "warm_p99_ms": 19.0,
+          "sample_prediction": "VULNERABLE",
+          "sample_score": 0.6496
+        },
+        "medium_function": {
+          "cold_latency_ms": 17.02,
+          "warm_mean_ms": 17.39,
+          "warm_median_ms": 17.32,
+          "warm_std_ms": 0.5,
+          "warm_min_ms": 16.62,
+          "warm_max_ms": 18.45,
+          "warm_p95_ms": 18.25,
+          "warm_p99_ms": 18.41,
+          "sample_prediction": "VULNERABLE",
+          "sample_score": 0.6496
+        }
+      },
+      "allocated_vram_mb": 484.86
+    },
+    "structural_rf": {
+      "latencies": {
+        "short_function": {
+          "cold_latency_ms": 81.52,
+          "warm_mean_ms": 74.45,
+          "warm_median_ms": 74.07,
+          "warm_std_ms": 1.56,
+          "warm_min_ms": 71.63,
+          "warm_max_ms": 78.94,
+          "warm_p95_ms": 76.69,
+          "warm_p99_ms": 78.49,
+          "sample_prediction": "VULNERABLE",
+          "sample_score": 0.6367
+        },
+        "medium_function": {
+          "cold_latency_ms": 74.92,
+          "warm_mean_ms": 74.4,
+          "warm_median_ms": 74.72,
+          "warm_std_ms": 3.88,
+          "warm_min_ms": 63.32,
+          "warm_max_ms": 81.96,
+          "warm_p95_ms": 79.61,
+          "warm_p99_ms": 81.49,
+          "sample_prediction": "SAFE",
+          "sample_score": 0.7033
+        }
+      },
+      "allocated_vram_mb": 484.86
+    },
+    "tfidf_svm": {
+      "latencies": {
+        "short_function": {
+          "cold_latency_ms": 2.24,
+          "warm_mean_ms": 1.71,
+          "warm_median_ms": 1.67,
+          "warm_std_ms": 0.49,
+          "warm_min_ms": 0.97,
+          "warm_max_ms": 2.56,
+          "warm_p95_ms": 2.49,
+          "warm_p99_ms": 2.55,
+          "sample_prediction": "VULNERABLE",
+          "sample_score": 0.2757
+        },
+        "medium_function": {
+          "cold_latency_ms": 1.39,
+          "warm_mean_ms": 1.41,
+          "warm_median_ms": 1.36,
+          "warm_std_ms": 0.32,
+          "warm_min_ms": 1.02,
+          "warm_max_ms": 2.13,
+          "warm_p95_ms": 2.0,
+          "warm_p99_ms": 2.1,
+          "sample_prediction": "SAFE",
+          "sample_score": -0.0947
+        }
+      },
+      "allocated_vram_mb": 484.86
+    }
+  }
+}

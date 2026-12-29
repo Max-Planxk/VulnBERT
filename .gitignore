@@ -51,11 +51,14 @@ data/test/*
 !data/test/.gitkeep
 ml/models/checkpoints/
 ml/models/saved_models/
+experiments/phase5/checkpoints/
+experiments/phase5/models/
 *.pt
 *.pth
 *.bin
 *.onnx
 *.safetensors
+*.joblib
 
 # Logs & Monitoring
 logs/

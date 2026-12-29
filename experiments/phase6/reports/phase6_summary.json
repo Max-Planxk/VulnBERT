@@ -1,0 +1,22 @@
+{
+  "phase": "Phase 6: System Packaging & REST API Integration",
+  "benchmark_timestamp": "2026-09-27T09:18:42.685648+00:00",
+  "device": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "summary": {
+    "codebert": {
+      "short_warm_mean_ms": 17.51,
+      "medium_warm_mean_ms": 17.39,
+      "vram_mb": 484.86
+    },
+    "structural_rf": {
+      "short_warm_mean_ms": 74.45,
+      "medium_warm_mean_ms": 74.4,
+      "vram_mb": 484.86
+    },
+    "tfidf_svm": {
+      "short_warm_mean_ms": 1.71,
+      "medium_warm_mean_ms": 1.41,
+      "vram_mb": 484.86
+    }
+  }
+}

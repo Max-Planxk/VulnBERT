@@ -1,0 +1,74 @@
+[
+  {
+    "ablation_id": "exp_a_tfidf_word_baseline",
+    "representation": "tfidf_only",
+    "feature_count": 1078,
+    "accuracy": 0.7586,
+    "precision": 0.8235,
+    "recall": 0.7778,
+    "f1": 0.8,
+    "macro_f1": 0.7478,
+    "false_negative_rate": 0.2222,
+    "false_positive_rate": 0.2727
+  },
+  {
+    "ablation_id": "exp_b_ast_nodes_only",
+    "representation": "ast_only",
+    "feature_count": 50,
+    "accuracy": 0.5517,
+    "precision": 0.6471,
+    "recall": 0.6111,
+    "f1": 0.6286,
+    "macro_f1": 0.5317,
+    "false_negative_rate": 0.3889,
+    "false_positive_rate": 0.5455
+  },
+  {
+    "ablation_id": "exp_c_security_apis_only",
+    "representation": "security_only",
+    "feature_count": 45,
+    "accuracy": 0.3793,
+    "precision": 0.5,
+    "recall": 0.0556,
+    "f1": 0.1,
+    "macro_f1": 0.3132,
+    "false_negative_rate": 0.9444,
+    "false_positive_rate": 0.0909
+  },
+  {
+    "ablation_id": "exp_d_structural_complexity_only",
+    "representation": "structural_only",
+    "feature_count": 62,
+    "accuracy": 0.5517,
+    "precision": 0.6471,
+    "recall": 0.6111,
+    "f1": 0.6286,
+    "macro_f1": 0.5317,
+    "false_negative_rate": 0.3889,
+    "false_positive_rate": 0.5455
+  },
+  {
+    "ablation_id": "exp_e_tfidf_word_plus_structural",
+    "representation": "tfidf_structural",
+    "feature_count": 1140,
+    "accuracy": 0.5862,
+    "precision": 0.6667,
+    "recall": 0.6667,
+    "f1": 0.6667,
+    "macro_f1": 0.5606,
+    "false_negative_rate": 0.3333,
+    "false_positive_rate": 0.5455
+  },
+  {
+    "ablation_id": "exp_f_full_fusion_word",
+    "representation": "full_fusion",
+    "feature_count": 1184,
+    "accuracy": 0.6207,
+    "precision": 0.7059,
+    "recall": 0.6667,
+    "f1": 0.6857,
+    "macro_f1": 0.6037,
+    "false_negative_rate": 0.3333,
+    "false_positive_rate": 0.4545
+  }
+]

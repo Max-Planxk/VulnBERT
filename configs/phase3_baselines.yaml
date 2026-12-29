@@ -1,0 +1,47 @@
+# ==============================================================================
+# VulnBERT: Phase 3 Classical Machine Learning Baseline Configuration
+# ==============================================================================
+
+phase: "phase_3_classical_baselines"
+random_seed: 42
+
+data_paths:
+  train: "data/train/dataset.parquet"
+  validation: "data/validation/dataset.parquet"
+  test: "data/test/dataset.parquet"
+  synthetic_control: "data/test/synthetic_control/control_dataset.parquet"
+
+output_dir: "experiments/phase3"
+
+# TF-IDF Feature Extraction Parameters
+tfidf:
+  word:
+    analyzer: "word"
+    ngram_range: [1, 2]
+    min_df: 2
+    sublinear_tf: true
+    max_features: 5000
+    token_pattern: '(?u)\b\w+\b|[^\w\s]' # Retain syntax operators & symbols
+  char:
+    analyzer: "char"
+    ngram_range: [3, 5]
+    min_df: 2
+    sublinear_tf: true
+    max_features: 10000
+
+# Baseline Model Hyperparameters
+models:
+  logistic_regression:
+    C: 1.0
+    max_iter: 2000
+    class_weight: "balanced"
+    solver: "lbfgs"
+  linear_svm:
+    C: 1.0
+    max_iter: 2000
+    class_weight: "balanced"
+  random_forest:
+    n_estimators: 300
+    class_weight: "balanced"
+    max_depth: null
+    n_jobs: -1

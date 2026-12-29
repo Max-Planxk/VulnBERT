@@ -1,0 +1,110 @@
+[
+  {
+    "phase": "Phase 3 (Lexical)",
+    "model": "TF-IDF (word) + linear_svm",
+    "representation": "TF-IDF (word)",
+    "accuracy": 0.7586,
+    "precision": 0.8235,
+    "vulnerable_recall": 0.7778,
+    "f1": 0.8,
+    "macro_f1": 0.7478,
+    "fnr": 0.2222,
+    "fpr": 0.2727
+  },
+  {
+    "phase": "Phase 3 (Lexical)",
+    "model": "TF-IDF (word) + random_forest",
+    "representation": "TF-IDF (word)",
+    "accuracy": 0.7241,
+    "precision": 0.75,
+    "vulnerable_recall": 0.8333,
+    "f1": 0.7895,
+    "macro_f1": 0.6947,
+    "fnr": 0.1667,
+    "fpr": 0.4545
+  },
+  {
+    "phase": "Phase 3 (Lexical)",
+    "model": "TF-IDF (char) + linear_svm",
+    "representation": "TF-IDF (char)",
+    "accuracy": 0.6897,
+    "precision": 0.7368,
+    "vulnerable_recall": 0.7778,
+    "f1": 0.7568,
+    "macro_f1": 0.6641,
+    "fnr": 0.2222,
+    "fpr": 0.4545
+  },
+  {
+    "phase": "Phase 3 (Lexical)",
+    "model": "TF-IDF (char) + random_forest",
+    "representation": "TF-IDF (char)",
+    "accuracy": 0.7586,
+    "precision": 0.7619,
+    "vulnerable_recall": 0.8889,
+    "f1": 0.8205,
+    "macro_f1": 0.726,
+    "fnr": 0.1111,
+    "fpr": 0.4545
+  },
+  {
+    "phase": "Phase 4 (Structural Fusion)",
+    "model": "exp_a_tfidf_word_baseline + linear_svm",
+    "representation": "tfidf_only",
+    "accuracy": 0.7586,
+    "precision": 0.8235,
+    "vulnerable_recall": 0.7778,
+    "f1": 0.8,
+    "macro_f1": 0.7478,
+    "fnr": 0.2222,
+    "fpr": 0.2727
+  },
+  {
+    "phase": "Phase 4 (Structural Fusion)",
+    "model": "exp_f_full_fusion_word + linear_svm",
+    "representation": "full_fusion",
+    "accuracy": 0.6207,
+    "precision": 0.7059,
+    "vulnerable_recall": 0.6667,
+    "f1": 0.6857,
+    "macro_f1": 0.6037,
+    "fnr": 0.3333,
+    "fpr": 0.4545
+  },
+  {
+    "phase": "Phase 4 (Structural Fusion)",
+    "model": "exp_f_full_fusion_word + random_forest",
+    "representation": "full_fusion",
+    "accuracy": 0.7586,
+    "precision": 0.7895,
+    "vulnerable_recall": 0.8333,
+    "f1": 0.8108,
+    "macro_f1": 0.7387,
+    "fnr": 0.1667,
+    "fpr": 0.3636
+  },
+  {
+    "phase": "Phase 5 (Pretrained Transformer)",
+    "model": "CodeBERT-base (Sequence Classifier, t=0.50)",
+    "representation": "Subword BPE + Bidirectional Transformer",
+    "accuracy": 0.7241,
+    "precision": 0.7273,
+    "vulnerable_recall": 0.8889,
+    "f1": 0.8,
+    "macro_f1": 0.6778,
+    "fnr": 0.1111,
+    "fpr": 0.5455
+  },
+  {
+    "phase": "Phase 5 (Pretrained Transformer)",
+    "model": "CodeBERT-base (Sequence Classifier, tuned t=0.25)",
+    "representation": "Subword BPE + Bidirectional Transformer",
+    "accuracy": 0.6897,
+    "precision": 0.68,
+    "vulnerable_recall": 0.9444,
+    "f1": 0.7907,
+    "macro_f1": 0.5953,
+    "fnr": 0.0556,
+    "fpr": 0.7273
+  }
+]

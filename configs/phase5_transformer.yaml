@@ -1,0 +1,57 @@
+# ==============================================================================
+# VulnBERT: Phase 5 Pretrained Code Transformer Configuration
+# ==============================================================================
+
+phase: "phase_5_code_transformer"
+experiment_name: "codebert_base_vulnerability_detector"
+random_seed: 42
+
+# Pretrained Model Selection (Hugging Face Hub identifier or local path)
+model:
+  pretrained_model_name_or_path: "microsoft/codebert-base"
+  tokenizer_name_or_path: "microsoft/codebert-base"
+  num_labels: 2
+  problem_type: "single_label_classification"
+  classifier_dropout: 0.1
+
+# Dataset Paths (Frozen Phase 2 partitions)
+data_paths:
+  train: "data/train/dataset.parquet"
+  validation: "data/validation/dataset.parquet"
+  test: "data/test/dataset.parquet"
+  synthetic_control: "data/test/synthetic_control/control_dataset.parquet"
+  manifest: "data/processed/manifest.json"
+
+# Output Directory Structure
+output_dir: "experiments/phase5"
+
+# Tokenization & Sequence Length Parameters
+tokenization:
+  max_length: 256
+  padding: "max_length"
+  truncation: true
+  return_attention_mask: true
+
+# Training Optimization Parameters (Calibrated for 6 GB RTX 3050 Laptop GPU)
+training:
+  learning_rate: 2.0e-5
+  num_train_epochs: 5
+  per_device_train_batch_size: 2
+  per_device_eval_batch_size: 4
+  gradient_accumulation_steps: 4
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  max_grad_norm: 1.0
+  adam_epsilon: 1.0e-8
+  class_weighting: true
+  mixed_precision: true
+
+# Early Stopping & Checkpoint Selection
+evaluation:
+  eval_strategy: "epoch"
+  early_stopping: true
+  early_stopping_metric: "macro_f1"  # "macro_f1" or "vulnerable_recall" or "val_loss"
+  early_stopping_patience: 3
+  early_stopping_mode: "max"         # "max" for f1/recall, "min" for loss
+  save_best_model: true
+  checkpoint_dir_name: "codebert_seed42_best"

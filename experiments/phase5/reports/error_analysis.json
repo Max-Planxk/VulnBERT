@@ -1,0 +1,98 @@
+[
+  {
+    "sample_id": "05e039f8-e981-44a3-a48b-390cf108775d",
+    "error_type": "FALSE_POSITIVE",
+    "true_label": "SAFE",
+    "predicted_label": "VULNERABLE",
+    "confidence_score": 0.6318,
+    "repository_id": "bit-team/backintime",
+    "cwe_id": null,
+    "category": "SAFE",
+    "commit_hash": "7f208dc547f569b689c888103e3b593a48cd1869",
+    "code": "('system-bus-name', {'name': dbus.String(sender, variant_level=1)}),"
+  },
+  {
+    "sample_id": "252ff290-0552-426b-bb5c-83136430eb16",
+    "error_type": "FALSE_NEGATIVE",
+    "true_label": "VULNERABLE",
+    "predicted_label": "SAFE",
+    "confidence_score": 0.157,
+    "repository_id": "linuxmint/warpinator",
+    "cwe_id": "CWE-59",
+    "category": "OTHER_VULNERABILITY",
+    "commit_hash": "8bfd2f8b3f1b0c0f0a5a6d275702d107b9e08a94",
+    "code": "if op.existing:\n            for name in op.top_dir_basenames:\n                try:\n                    path = os.path.join(self.save_path, name)\n                    if os.path.isdir(path): # file not found is ok\n                        shutil.rmtree(path)\n                    else:\n                        os.remove(path)\n                except FileNotFoundError:\n                    pass\n                except Exception as e:\n                    logging.warning(\"Problem removing existing files.  Transfer may not succeed: %s\" % e)\n                flags = Gio.FileCreateFlags.REPLACE_DESTINATION\n                self.current_stream = self.current_gfile.replace(None, False, flags, None)"
+  },
+  {
+    "sample_id": "7d375a90-9f4f-401f-8c61-08198fc39f18",
+    "error_type": "FALSE_POSITIVE",
+    "true_label": "SAFE",
+    "predicted_label": "VULNERABLE",
+    "confidence_score": 0.5076,
+    "repository_id": "Kenny2github/kenny2automate",
+    "cwe_id": null,
+    "category": "SAFE",
+    "commit_hash": "a947d7ce408687b587c7e6dfd6026f7c4ee31ac2",
+    "code": "if set(param['channel_id'] for param in params) \\\n                - set(channel.id for channel in guild.channels): # is not empty\n            raise web.HTTPBadRequest"
+  },
+  {
+    "sample_id": "75dd9bba-13bb-4562-bb1c-d5e14a21205f",
+    "error_type": "FALSE_POSITIVE",
+    "true_label": "SAFE",
+    "predicted_label": "VULNERABLE",
+    "confidence_score": 0.6538,
+    "repository_id": "toastdriven/django-tastypie",
+    "cwe_id": null,
+    "category": "SAFE",
+    "commit_hash": "e8af315211b07c8f48f32a063233cc3f76dd5bc2",
+    "code": "return yaml.safe_load(content)"
+  },
+  {
+    "sample_id": "eff425ac-8438-4423-83a4-dc2610c7c6f8",
+    "error_type": "FALSE_POSITIVE",
+    "true_label": "SAFE",
+    "predicted_label": "VULNERABLE",
+    "confidence_score": 0.6533,
+    "repository_id": "django-helpdesk/django-helpdesk",
+    "cwe_id": null,
+    "category": "SAFE",
+    "commit_hash": "04483bdac3b5196737516398b5ce0383875a5c60",
+    "code": "att.full_clean()"
+  },
+  {
+    "sample_id": "21b68c6c-e8d2-41e2-9315-f0912ee4185a",
+    "error_type": "FALSE_POSITIVE",
+    "true_label": "SAFE",
+    "predicted_label": "VULNERABLE",
+    "confidence_score": 0.6376,
+    "repository_id": "django-helpdesk/django-helpdesk",
+    "cwe_id": null,
+    "category": "SAFE",
+    "commit_hash": "a22eb0673fe0b7784f99c6b5fd343b64a6700f06",
+    "code": "pattern = fr'([\\[\\s\\S\\]]*?)\\(([\\s\\S]*?):([\\s\\S]*?)\\)'"
+  },
+  {
+    "sample_id": "63d651b8-301c-43a8-8964-529ab7aec07d",
+    "error_type": "FALSE_POSITIVE",
+    "true_label": "SAFE",
+    "predicted_label": "VULNERABLE",
+    "confidence_score": 0.5835,
+    "repository_id": "pypa/setuptools",
+    "cwe_id": null,
+    "category": "SAFE",
+    "commit_hash": "43a9c9bfa6aa626ec2a22540bea28d2ca77964be",
+    "code": "REL = re.compile(r\"\"\"<([^>]*\\srel\\s{0,10}=\\s{0,10}['\"]?([^'\" >]+)[^>]*)>\"\"\", re.I)"
+  },
+  {
+    "sample_id": "8a15af37-c1cc-47de-92fd-2c19a7494a42",
+    "error_type": "FALSE_NEGATIVE",
+    "true_label": "VULNERABLE",
+    "predicted_label": "SAFE",
+    "confidence_score": 0.3995,
+    "repository_id": "Morgan-Phoenix/EnroCrypt",
+    "cwe_id": "CWE-326",
+    "category": "OTHER_VULNERABILITY",
+    "commit_hash": "e652d56ac60eadfc26489ab83927af13a9b9d8ce",
+    "code": "def MD5(self,data:str):\n        sha = hashlib.md5(bytes(data.encode()))\n        hash = str(sha.digest())\n        return self.__Salt(hash,salt=self.salt)"
+  }
+]
